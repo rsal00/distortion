@@ -13,17 +13,17 @@ DistortionAudioProcessorEditor::DistortionAudioProcessorEditor (DistortionAudioP
     output_lb.setImage(output_lb_img);
 
     // Drive slider
-    drive_sl.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
-    drive_sl.setTextBoxStyle(juce::Slider::NoTextBox, true, 100, 25);
-    drive_sl.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(92, 22, 22));
-    drive_sl.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(224, 0, 0));
-    drive_sl.setColour(juce::Slider::thumbColourId, juce::Colour(224, 0, 0));
-    drive_sl.setPopupDisplayEnabled(true, false, this);
-    drive_sl.setRange(0.0, 30.0, 0.5);
-    drive_sl.setName("Drive level");
-    drive_sl.setTextValueSuffix(" dB");
+    // drive_sl.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
+    // drive_sl.setTextBoxStyle(juce::Slider::NoTextBox, true, 100, 25);
+    // drive_sl.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(92, 22, 22));
+    // drive_sl.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(224, 0, 0));
+    // drive_sl.setColour(juce::Slider::thumbColourId, juce::Colour(224, 0, 0));
+    // drive_sl.setPopupDisplayEnabled(true, false, this);
+    // drive_sl.setRange(0.0, 30.0, 0.5);
+    // drive_sl.setName("Drive level");
+    // drive_sl.setTextValueSuffix(" dB");
 
-    driveAttachment.reset(new SliderAttachment{valueTreeState, "drive", drive_sl});
+    // driveAttachment.reset(new SliderAttachment{valueTreeState, "drive", drive_sl});
     
     // Tone slider
     tone_sl.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
@@ -78,15 +78,10 @@ DistortionAudioProcessorEditor::~DistortionAudioProcessorEditor()
 }
 
 //==============================================================================
-// void DistortionAudioProcessorEditor::paint (juce::Graphics& g)
-// {
-//     // (Our component is opaque, so we must completely fill the background with a solid colour)
-//     g.fillAll (getLookAndFeel().findColour (juce::ResizableWindow::backgroundColourId));
-
-//     g.setColour (juce::Colours::white);
-//     g.setFont (15.0f);
-//     g.drawFittedText ("Hello World!", getLocalBounds(), juce::Justification::centred, 1);
-// }
+void DistortionAudioProcessorEditor::paint (juce::Graphics& g)
+{
+    other.drawRotarySlider(g, getWidth() / 2, 5, 120, 90, 10, 20, 20, drive_sl);
+}
 
 void DistortionAudioProcessorEditor::resized()
 {
@@ -95,11 +90,11 @@ void DistortionAudioProcessorEditor::resized()
     const auto bounds = getLocalBounds();
     background.setBounds(bounds);
 
-    processorRef.signalView.setBounds({0, 0, 270, 210});
+    processorRef.signalView.setBounds({10, 10, 270, 210});
 
     bypass_btn.setBounds({500, 200, 120, 90});
 
-    drive_sl.setBounds({getWidth() / 2, 5, 120, 90});
+    // drive_sl.setBounds({getWidth() / 2, 5, 120, 90});
     tone_sl.setBounds({getWidth() - 130, 5, 120, 90});
     output_sl.setBounds({getWidth() - 200, getHeight() - 130, 120, 90});
 

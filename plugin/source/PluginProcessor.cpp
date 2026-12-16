@@ -170,11 +170,11 @@ void DistortionAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
         // ..do something to the data...
         for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
         {
-            disSignal = (channelData[sample] * driveAmnt) + 0.5;
+            disSignal = (channelData[sample] * driveAmnt) + 0.5f;
 
-            if (disSignal < -1)
+            if (disSignal < -1.0)
                 disSignal = -1.0f;
-            else if (disSignal > 1)
+            else if (disSignal > 1.0)
                 disSignal = 1.0f;
             
             channelData[sample] = disSignal;
