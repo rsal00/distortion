@@ -20,6 +20,19 @@ DistortionAudioProcessorEditor::DistortionAudioProcessorEditor (DistortionAudioP
     );
     bypass_btn.setClickingTogglesState(true);
 
+
+    size_t i = 0;
+    for (const auto& asset : knobAssets)
+    {
+    	juce::Image k = juce::ImageCache::getFromMemory(
+     		asset.data, asset.size
+     	);
+     	knob_imgs[i] = k;
+      	i++;
+    }
+    klf.setImages(&knob_imgs);
+
+
     // Drive slider
     drive_sl.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
     drive_sl.setTextBoxStyle(juce::Slider::NoTextBox, true, 100, 25);
@@ -30,6 +43,7 @@ DistortionAudioProcessorEditor::DistortionAudioProcessorEditor (DistortionAudioP
     drive_sl.setRange(0.0, 30.0, 0.5);
     drive_sl.setName("Drive level");
     drive_sl.setTextValueSuffix(" dB");
+    drive_sl.setLookAndFeel(&klf);
 
     // driveAttachment.reset(new SliderAttachment{valueTreeState, "drive", drive_sl});
 
@@ -43,6 +57,7 @@ DistortionAudioProcessorEditor::DistortionAudioProcessorEditor (DistortionAudioP
     tone_sl.setRange(20.0, 20000.0, 2);
     tone_sl.setName("Tone level");
     tone_sl.setTextValueSuffix(" Hz");
+    tone_sl.setLookAndFeel(&klf);
 
     // Output slider
     output_sl.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
@@ -55,6 +70,7 @@ DistortionAudioProcessorEditor::DistortionAudioProcessorEditor (DistortionAudioP
     output_sl.setValue(-2.0);
     output_sl.setName("Output level");
     output_sl.setTextValueSuffix(" dB");
+    output_sl.setLookAndFeel(&klf);
 
     // Bypass button
     bypass_btn.setColour(juce::ToggleButton::tickColourId, juce::Colour(255, 255, 255));
@@ -85,12 +101,13 @@ DistortionAudioProcessorEditor::DistortionAudioProcessorEditor (DistortionAudioP
 
 DistortionAudioProcessorEditor::~DistortionAudioProcessorEditor()
 {
+	drive_sl.setLookAndFeel(nullptr);
 }
 
 //==============================================================================
 void DistortionAudioProcessorEditor::paint (juce::Graphics& g)
 {
-    other.drawRotarySlider(g, getWidth() / 2, 5, 120, 90, 10, 20, 20, drive_sl);
+    // other.drawRotarySlider(g, getWidth() / 2, 5, 120, 90, 10, 20, 20, drive_sl);
 }
 
 void DistortionAudioProcessorEditor::resized()
@@ -113,4 +130,24 @@ void DistortionAudioProcessorEditor::resized()
     output_lb.setBounds({getWidth() - 190, getHeight() - 45, 100, 25});
 
     bypass_btn.setBounds({480, 220, 50, 50});
+}
+
+
+void KnobLookAndFeel::setImages(const std::array<juce::Image, 61>* imgs) { images = imgs; }
+
+void KnobLookAndFeel::drawRotarySlider(juce::Graphics& g, int x, int y, int width, int height,
+                        float sliderPos, float rotaryStartAngle, float rotaryEndAngle,
+                        juce::Slider& slider)
+{
+    if (images == nullptr || images->empty()) return;
+
+    const int frameCount = static_cast<int>(images->size());
+    const int frame = juce::jlimit(0, frameCount - 1,
+                                    juce::roundToInt(sliderPos * (frameCount - 1)));
+
+    const auto& img = (*images)[frame];
+    if (!img.isValid()) return;
+
+    auto bounds = juce::Rectangle<int>(x, y, width, height).toFloat();
+    g.drawImage(img, bounds, juce::RectanglePlacement::centred);
 }
