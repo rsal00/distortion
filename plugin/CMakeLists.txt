@@ -21,6 +21,8 @@ juce_add_binary_data(DistortionAssets
         ../assets/drive-lb.PNG
         ../assets/tone-lb.PNG
         ../assets/output-lb.PNG
+        ../assets/bypass-pressed.png
+        ../assets/bypass-npressed.png
 )
 
 target_sources(${PROJECT_NAME}

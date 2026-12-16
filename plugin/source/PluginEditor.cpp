@@ -1,4 +1,5 @@
 #include "afdistort/PluginProcessor.h"
+#include "juce_graphics/juce_graphics.h"
 #include "afdistort/PluginEditor.h"
 
 //==============================================================================
@@ -12,19 +13,26 @@ DistortionAudioProcessorEditor::DistortionAudioProcessorEditor (DistortionAudioP
     tone_lb.setImage(tone_lb_img);
     output_lb.setImage(output_lb_img);
 
+    bypass_btn.setImages(false, true, true,
+    	bypass_npressed_img, 1.0f, juce::Colours::transparentBlack,
+     	bypass_npressed_img, 1.0f, juce::Colours::transparentBlack,
+      	bypass_pressed_img, 1.0f, juce::Colours::transparentBlack
+    );
+    bypass_btn.setClickingTogglesState(true);
+
     // Drive slider
-    // drive_sl.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
-    // drive_sl.setTextBoxStyle(juce::Slider::NoTextBox, true, 100, 25);
-    // drive_sl.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(92, 22, 22));
-    // drive_sl.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(224, 0, 0));
-    // drive_sl.setColour(juce::Slider::thumbColourId, juce::Colour(224, 0, 0));
-    // drive_sl.setPopupDisplayEnabled(true, false, this);
-    // drive_sl.setRange(0.0, 30.0, 0.5);
-    // drive_sl.setName("Drive level");
-    // drive_sl.setTextValueSuffix(" dB");
+    drive_sl.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
+    drive_sl.setTextBoxStyle(juce::Slider::NoTextBox, true, 100, 25);
+    drive_sl.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(92, 22, 22));
+    drive_sl.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(224, 0, 0));
+    drive_sl.setColour(juce::Slider::thumbColourId, juce::Colour(224, 0, 0));
+    drive_sl.setPopupDisplayEnabled(true, false, this);
+    drive_sl.setRange(0.0, 30.0, 0.5);
+    drive_sl.setName("Drive level");
+    drive_sl.setTextValueSuffix(" dB");
 
     // driveAttachment.reset(new SliderAttachment{valueTreeState, "drive", drive_sl});
-    
+
     // Tone slider
     tone_sl.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
     tone_sl.setTextBoxStyle(juce::Slider::NoTextBox, true, 100, 25);
@@ -68,6 +76,8 @@ DistortionAudioProcessorEditor::DistortionAudioProcessorEditor (DistortionAudioP
     addAndMakeVisible(tone_lb);
     addAndMakeVisible(output_lb);
 
+    addAndMakeVisible(bypass_btn);
+
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
     setSize(540, 270);
@@ -92,13 +102,15 @@ void DistortionAudioProcessorEditor::resized()
 
     processorRef.signalView.setBounds({10, 10, 270, 210});
 
-    bypass_btn.setBounds({500, 200, 120, 90});
+    // bypass_btn.setBounds({500, 200, 120, 90});
 
-    // drive_sl.setBounds({getWidth() / 2, 5, 120, 90});
+    drive_sl.setBounds({getWidth() / 2, 5, 120, 90});
     tone_sl.setBounds({getWidth() - 130, 5, 120, 90});
     output_sl.setBounds({getWidth() - 200, getHeight() - 130, 120, 90});
 
     drive_lb.setBounds({getWidth() / 2 + 10, 90, 100, 25});
     tone_lb.setBounds({getWidth() - 120, 90, 100, 25});
     output_lb.setBounds({getWidth() - 190, getHeight() - 45, 100, 25});
+
+    bypass_btn.setBounds({480, 220, 50, 50});
 }

@@ -2,6 +2,8 @@
 
 #include "PluginProcessor.h"
 #include "BinaryData.h"
+#include "juce_graphics/juce_graphics.h"
+#include "juce_gui_basics/juce_gui_basics.h"
 
 typedef juce::AudioProcessorValueTreeState::SliderAttachment SliderAttachment;
 
@@ -12,7 +14,7 @@ public:
     OtherLookAndFeel() { setColour(juce::Slider::thumbColourId, juce::Colours::red); }
 
     void drawRotarySlider(juce::Graphics& g, int x, int y, int width, int height,
-                          float sliderPos, const float rotaryStartAngle, const float rotaryEndAngle, 
+                          float sliderPos, const float rotaryStartAngle, const float rotaryEndAngle,
                           juce::Slider&) override
     {
         auto radius = (float) juce::jmin (width / 2, height / 2) - 4.0f;
@@ -62,14 +64,15 @@ private:
     juce::ImageComponent drive_lb;
     juce::ImageComponent tone_lb;
     juce::ImageComponent output_lb;
+    juce::ImageButton bypass_btn;
 
     juce::Image bg_img = juce::ImageCache::getFromMemory(
-        assets::background_png, 
+        assets::background_png,
         assets::background_pngSize
     );
 
     juce::Image drive_lb_img = juce::ImageCache::getFromMemory(
-        assets::drivelb_PNG, 
+        assets::drivelb_PNG,
         assets::drivelb_PNGSize
     );
 
@@ -83,10 +86,20 @@ private:
         assets::outputlb_PNGSize
     );
 
+    juce::Image bypass_npressed_img = juce::ImageCache::getFromMemory(
+        assets::bypassnpressed_png,
+        assets::bypassnpressed_pngSize
+    );
+
+    juce::Image bypass_pressed_img = juce::ImageCache::getFromMemory(
+        assets::bypasspressed_png,
+        assets::bypasspressed_pngSize
+    );
+
     // juce::Slider drive_sl;
     juce::Slider tone_sl;
     juce::Slider output_sl;
-    juce::ToggleButton bypass_btn;
+    // juce::ToggleButton bypass_btn;
 
     std::unique_ptr<SliderAttachment> driveAttachment;
     juce::AudioProcessorValueTreeState& valueTreeState;
